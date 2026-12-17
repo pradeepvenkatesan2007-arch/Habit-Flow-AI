@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-bg: #F7F8FC;
+    --surface-card: #FFFFFF;
+    --surface-border: #E2E8F0;
+    --pastel-purple: #F1EDFF;
+    --pastel-blue: #EFF6FF;
+    --pastel-pink: #FDF2F8;
+    --pastel-green: #ECFDF5;
+  }
+
+  .dark {
+    --surface-bg: #0B1022;
+    --surface-card: #131B31;
+    --surface-border: rgba(99, 102, 241, 0.22);
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F7F8FC] text-slate-900 dark:bg-[#0B1022] dark:text-slate-100 transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/90 dark:bg-[#131B31]/90 backdrop-blur-md border border-indigo-100/90 dark:border-indigo-500/20 shadow-glass dark:shadow-glass-dark rounded-3xl;
+  }
+
+  .saas-card {
+    @apply bg-white dark:bg-[#131B31] border border-slate-200/80 dark:border-indigo-500/20 rounded-2xl shadow-soft transition-all duration-200;
+  }
+
+  .saas-input {
+    @apply w-full rounded-xl border border-slate-200 dark:border-indigo-500/25 bg-white dark:bg-[#0B1022]/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#6C4CF1]/30 focus:border-[#6C4CF1] transition-all;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6C4CF1] to-[#3B82F6] hover:from-[#5B3AE3] hover:to-[#2563EB] text-white font-semibold px-4 py-2.5 text-sm shadow-glow-purple active:scale-[0.99] transition-all disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-indigo-500/25 bg-white dark:bg-[#131B31] hover:bg-[#F1EDFF]/60 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-200 font-medium px-4 py-2.5 text-sm transition-all disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  /* Vibrant Gradient Helpers */
+  .grad-purple-blue {
+    @apply bg-gradient-to-r from-[#6C4CF1] to-[#3B82F6];
+  }
+  .grad-pink-purple {
+    @apply bg-gradient-to-r from-[#EC4899] to-[#6C4CF1];
+  }
+  .grad-blue-cyan {
+    @apply bg-gradient-to-r from-[#3B82F6] to-[#06B6D4];
+  }
+  .grad-orange-pink {
+    @apply bg-gradient-to-r from-[#F59E0B] to-[#EC4899];
+  }
+  .grad-green-teal {
+    @apply bg-gradient-to-r from-[#10B981] to-[#14B8A6];
+  }
+
+  /* Pastel Surface Helpers */
+  .surface-pastel-purple {
+    @apply bg-[#F1EDFF] dark:bg-[#6C4CF1]/15 border border-[#6C4CF1]/20 dark:border-[#6C4CF1]/30;
+  }
+  .surface-pastel-blue {
+    @apply bg-[#EFF6FF] dark:bg-[#3B82F6]/15 border border-[#3B82F6]/20 dark:border-[#3B82F6]/30;
+  }
+  .surface-pastel-pink {
+    @apply bg-[#FDF2F8] dark:bg-[#EC4899]/15 border border-[#EC4899]/20 dark:border-[#EC4899]/30;
+  }
+  .surface-pastel-green {
+    @apply bg-[#ECFDF5] dark:bg-[#10B981]/15 border border-[#10B981]/20 dark:border-[#10B981]/30;
+  }
+}
+
+/* Custom sleek colorful scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-indigo-200 dark:bg-indigo-900/70 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-indigo-400 dark:bg-indigo-700;
+}
